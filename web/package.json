@@ -1,0 +1,13 @@
+{
+  "name": "geothermal-potential-plant3d",
+  "private": true,
+  "description": "Builds src/geothermal_potential/web/plant3d.bundle.js, the 3D plant page script (see README.md).",
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild plant3d.js --bundle --minify --format=iife --target=es2020 --legal-comments=inline --outfile=../src/geothermal_potential/web/plant3d.bundle.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "three": "0.171.0"
+  }
+}

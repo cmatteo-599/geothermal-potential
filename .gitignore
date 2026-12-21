@@ -1,0 +1,11 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+output/
+# private case-study data (never commit)
+data/private/
+*.mat
+geothermal_output/
+node_modules/
+build/
+dist/

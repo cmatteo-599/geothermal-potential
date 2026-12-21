@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geothermal-potential"
+version = "0.7.0"
+description = "Geothermal potential assessment: wellbore, dry steam, flash and binary plants, LCOE and NPV (Python port of a MATLAB thesis code)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Matteo Cornetto" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "CoolProp>=6.6", "matplotlib>=3.7", "pillow>=9"]
+
+[project.optional-dependencies]
+mat = ["scipy>=1.10"]
+test = ["pytest>=7"]
+
+[project.scripts]
+geothermal-potential = "geothermal_potential.__main__:main"
+
+[project.gui-scripts]
+geothermal-potential-gui = "geothermal_potential.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+geothermal_potential = ["web/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
